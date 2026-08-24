@@ -15,6 +15,21 @@ Foundation and architecture planning only. No application component has been imp
 - [Architecture overview](docs/architecture.md)
 - [Project context](docs/project-context.md)
 - [Development roadmap](docs/roadmap.md)
+- [Simulator log format](docs/log-format.md)
+- [Parsing and normalization](docs/parsing.md)
+
+## Milestone 1: simulated logs
+
+The first component is a deterministic JSON Lines log simulator. It models one request moving through an API gateway, authentication service, and order service.
+
+After installing development dependencies, generate a scenario with:
+
+```bash
+python -m pip install -e '.[dev]'
+generate-logs --scenario healthy
+```
+
+Available scenarios are `healthy`, `auth-failure`, and `order-service-failure`. Run the checks with `pytest` and `ruff check .`.
 
 ## Planned repository layout
 

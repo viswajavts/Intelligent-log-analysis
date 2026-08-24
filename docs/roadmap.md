@@ -9,16 +9,18 @@ Each phase ends with a small demonstrable outcome and review before scope expand
 
 **Outcome:** a shared plan, with no application implementation yet.
 
-## Phase 1 — Synthetic logs and development basics
+## Phase 1 — Synthetic logs and development basics (implemented; review pending)
 
 - Set up Python packaging, test runner, and linting.
 - Build a small simulator that emits one documented structured or semi-structured log format.
 - Include healthy behavior and a few deterministic failure scenarios.
 - Add unit tests for output and scenario behavior.
 
+**Outcome:** a dependency-free simulator package with three deterministic request scenarios, JSON Lines output, pytest tests, and Ruff configuration. The test and lint dependencies are declared in `pyproject.toml` but are not vendored into the repository.
+
 **Learn:** project layout, virtual environments, dependencies, tests, linting, structured logging basics.
 
-## Phase 2 — Parsing and normalized events
+## Phase 2 — Parsing and normalized events (implemented; review pending)
 
 - Define the normalized event schema.
 - Parse the simulator's log format with validation and clear error handling.
