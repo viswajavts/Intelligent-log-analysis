@@ -28,7 +28,7 @@ Each phase ends with a small demonstrable outcome and review before scope expand
 
 **Learn:** data contracts, parsing, validation, error handling, test fixtures.
 
-## Phase 3 — Local storage and querying
+## Phase 3 — Local storage and querying (implemented and review-verified, including local CLI)
 
 - Persist normalized events in SQLite.
 - Add a query layer for time, service, severity, and correlation identifier filters.
