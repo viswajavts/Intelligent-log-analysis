@@ -8,7 +8,7 @@ We will begin with a small simulated service environment that produces realistic
 
 ## Current status
 
-Foundation and architecture planning only. No application component has been implemented yet.
+Milestones 1–3 are complete and release-reviewed: simulation, parsing/normalization, SQLite storage, repository queries, transactional ingestion, and local CLI commands. Detection, APIs, ML, LLM/RAG, Docker, and cloud deployment remain future work.
 
 ## Documentation
 
@@ -17,6 +17,8 @@ Foundation and architecture planning only. No application component has been imp
 - [Development roadmap](docs/roadmap.md)
 - [Simulator log format](docs/log-format.md)
 - [Parsing and normalization](docs/parsing.md)
+- [SQLite storage schema](docs/storage.md)
+- [JSONL ingestion pipeline](docs/ingestion.md)
 
 ## Milestone 1: simulated logs
 
@@ -30,6 +32,27 @@ generate-logs --scenario healthy
 ```
 
 Available scenarios are `healthy`, `auth-failure`, and `order-service-failure`. Run the checks with `pytest` and `ruff check .`.
+
+## Local CLI workflow
+
+Generate a log file, ingest it, then query the stored events:
+
+```bash
+generate-logs --scenario order-service-failure > order-failure.jsonl
+ingest-logs order-failure.jsonl --database data/logs.sqlite3
+query-logs --database data/logs.sqlite3 --level ERROR
+```
+
+All commands support `--output json` for machine-readable output. Query all existing filters with `query-logs --help`; for example:
+
+```bash
+query-logs --database data/logs.sqlite3 --service order-service --min-duration-ms 1000 --output json
+query-parse-errors --database data/logs.sqlite3 --ingestion-id 1 --output json
+```
+
+### Editable-install note
+
+On systems that mark editable-install `.pth` files as hidden, Python may skip the source-path file and console commands can fail with `ModuleNotFoundError`. This is an operating-system/environment issue rather than an application error: clear the hidden flag or use a regular installation until the environment stops marking the installed files hidden.
 
 ## Planned repository layout
 
